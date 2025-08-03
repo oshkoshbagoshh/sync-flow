@@ -1,17 +1,36 @@
 <?php
 
+use App\Http\Controllers\AlbumController;
 use App\Http\Controllers\ArtistController;
+use App\Http\Controllers\FilterController;
+use App\Http\Controllers\SearchController;
+use App\Http\Controllers\TrackController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
+// TODO:
+// - AlbumController
+// - TrackController
+// - ArtistController
+// - FilterController
 
-    return 'home.blade.php';
+
+Route::get('/', function () {
+    return view('welcome');
+})->name('home');
+
+// TODO: ==========
+Route::middleware(['auth'])->group(function () {
+    Route::get('/albums', [AlbumController::class, 'index'])->name('albums');
+    Route::get('/tracks', [TrackController::class, 'index'])->name('tracks');
+    Route::get('/artists', [ArtistController::class, 'index'])->name('artists');
+    Route::get('/filters', [FilterController::class, 'index'])->name('filters');
 
 });
 
-//Route::get('/artist', [ArtistController::class, 'show']);
-
-
+// TODO:  API Routes for search
+Route::prefix('api')->group(function () {
+    Route::get('/search', [SearchController::class, 'search']);
+});
 
 /*******
  *
