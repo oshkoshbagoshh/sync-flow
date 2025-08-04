@@ -4,7 +4,7 @@
             <i class="fa fa-search text-gray-400 z-20 hover:text-gray-500"></i>
         </div>
         <input type="text" name="search" class="h-14 w-full pl-10 pr-20 rounded-lg z-0 focus:shadow focus:outline-none"
-               placeholder="Search TFN Network Tracks..." />
+               placeholder="Search TFN Tracks..." />
         <div class="absolute top-2 right-2">
             <button type="submit" class="h-10 w-20 text-white rounded-lg bg-purple-4 hover:bg-purple-900">
                 Search
